@@ -1,0 +1,96 @@
+backend:
+  name: github
+  repo: ohanapets/site
+  branch: main
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+locale: pt
+
+collections:
+  - name: configuracoes
+    label: "⚙️ Configurações do Site"
+    files:
+      - name: geral
+        label: "Informações Gerais"
+        file: content/configuracoes.json
+        fields:
+          - { label: "Número do WhatsApp (com DDI)", name: whatsapp, widget: string, hint: "Ex: 5521999999999" }
+          - { label: "E-mail de contato", name: email, widget: string }
+          - { label: "Endereço", name: endereco, widget: string }
+          - { label: "Instagram (arroba)", name: instagram, widget: string, hint: "Ex: ohanapetspasseio" }
+
+  - name: home
+    label: "🏠 Página Home"
+    files:
+      - name: hero
+        label: "Seção Principal (Hero)"
+        file: content/home-hero.json
+        fields:
+          - { label: "Título principal", name: titulo, widget: string }
+          - { label: "Subtítulo", name: subtitulo, widget: text }
+          - { label: "Texto do botão principal", name: botao, widget: string }
+          - { label: "Número de pets atendidos", name: stat_pets, widget: string, hint: "Ex: 200+" }
+          - { label: "Anos de experiência", name: stat_anos, widget: string, hint: "Ex: 3 anos" }
+
+      - name: depoimentos
+        label: "Depoimentos"
+        file: content/depoimentos.json
+        fields:
+          - name: lista
+            label: Depoimentos
+            widget: list
+            fields:
+              - { label: "Nome", name: nome, widget: string }
+              - { label: "Pet (ex: Tutora da Luna 🐶)", name: pet, widget: string }
+              - { label: "Depoimento", name: texto, widget: text }
+
+  - name: passeios
+    label: "🦮 Passeios"
+    files:
+      - name: planos
+        label: "Planos e Preços"
+        file: content/passeios-planos.json
+        fields:
+          - name: planos
+            label: Planos
+            widget: list
+            fields:
+              - { label: "Nome do plano", name: nome, widget: string }
+              - { label: "Duração", name: duracao, widget: string, hint: "Ex: 30 min" }
+              - { label: "Preço", name: preco, widget: string, hint: "Ex: R$ 45 ou A consultar" }
+              - { label: "Destaque (mais popular)?", name: destaque, widget: boolean, default: false }
+              - name: itens
+                label: "O que inclui"
+                widget: list
+                field: { label: Item, name: item, widget: string }
+
+  - name: hospedagem
+    label: "🏠 Hospedagem"
+    files:
+      - name: conteudo
+        label: "Conteúdo da Página"
+        file: content/hospedagem.json
+        fields:
+          - { label: "Status", name: status, widget: select, options: ["Em breve", "Disponível"] }
+          - { label: "Título", name: titulo, widget: string }
+          - { label: "Descrição", name: descricao, widget: text }
+          - { label: "Preço por diária", name: preco, widget: string, hint: "Ex: R$ 80/diária ou Em breve" }
+
+  - name: banho_tosa
+    label: "🛁 Banho & Tosa"
+    files:
+      - name: conteudo
+        label: "Conteúdo da Página"
+        file: content/banho-tosa.json
+        fields:
+          - { label: "Status", name: status, widget: select, options: ["Em breve", "Disponível"] }
+          - { label: "Título", name: titulo, widget: string }
+          - { label: "Descrição", name: descricao, widget: text }
+          - name: servicos
+            label: Serviços e Preços
+            widget: list
+            fields:
+              - { label: "Serviço", name: nome, widget: string }
+              - { label: "Preço", name: preco, widget: string }
